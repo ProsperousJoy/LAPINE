@@ -17,7 +17,6 @@ Ikuti langkah-langkah berikut untuk menjalankan website di komputer kamu:
 2. **Install kebutuhan sistem**
    ```bash
    composer install
-   npm install
    ```
 
 3. **Salin file konfigurasi**
@@ -45,12 +44,7 @@ Ikuti langkah-langkah berikut untuk menjalankan website di komputer kamu:
    php artisan storage:link
    ```
 
-7. **Kompilasi tampilan (asset)**
-   ```bash
-   npm run build
-   ```
-
-8. **Nyalakan website**
+7. **Nyalakan website**
    ```bash
    php artisan serve
    ```

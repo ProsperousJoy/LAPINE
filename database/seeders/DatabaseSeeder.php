@@ -16,10 +16,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        if (! app()->environment(['local', 'testing'])) {
-            return;
-        }
-
         $adminEmail = env('SEED_ADMIN_EMAIL') ?: 'admin@feline.test';
         $adminPassword = env('SEED_ADMIN_PASSWORD') ?: 'password';
         $adminName = env('SEED_ADMIN_NAME') ?: 'Kurator FELINE';

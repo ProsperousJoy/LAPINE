@@ -2,43 +2,38 @@
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ $title ? $title.' — FELINE' : 'FELINE' }}</title>
 
-        <title>{{ $title ? $title.' — FELINE' : 'FELINE' }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="{{ asset('css/style.css') }}" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <x-navbar />
 
-        @fonts
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="relative flex min-h-screen flex-col bg-[#151824] text-[#F3F5FC] antialiased">
-        <div aria-hidden="true" class="crt-scanlines pointer-events-none fixed inset-0 z-40"></div>
+    <main class="flex-grow-1 py-4">
+        <div class="container">
+            <x-flash-status />
+            {{ $slot }}
+        </div>
+    </main>
 
-        <x-navbar />
+    <footer class="border-top bg-white py-3 small text-muted">
+        <div class="container d-flex justify-content-between">
+            <span><i class="bi bi-github"></i> FELINE</span>
+            <span><i class="bi bi-heart-fill text-danger"></i> Galeri kucing santai.</span>
+        </div>
+    </footer>
 
-        <main class="relative z-10 flex-1 py-8 sm:py-12">
-            <div class="feline-container">
-                <x-flash-status />
-                {{ $slot }}
-            </div>
-        </main>
+    @if (auth()->user()?->isAdmin())
+        <x-delete-modal />
+    @endif
 
-        <footer class="relative z-10 border-t-2 border-[#0B0D14] bg-[#121521] py-6 text-xs text-[#9FA8C7]">
-            <div class="feline-container flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div class="flex items-center gap-3">
-                    <x-pixel-icon name="cat-logo" class="h-5 w-5" />
-                    <span class="font-display text-xs tracking-[0.18em] text-[#F3F5FC]">FELINE</span>
-                </div>
-                <span class="flex items-center gap-2 text-xs">
-                    <x-pixel-icon name="heart" class="h-3.5 w-3.5" />
-                    <span>Galeri kucing santai.</span>
-                </span>
-            </div>
-        </footer>
-
-        @if (auth()->user()?->isAdmin())
-            <x-delete-modal />
-        @endif
-    </body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
+</body>
 </html>

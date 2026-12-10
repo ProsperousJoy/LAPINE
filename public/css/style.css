@@ -1,0 +1,38 @@
+:root {
+    --feline: #2f3e6e;
+    --feline-accent: #3cd070;
+}
+
+body {
+    background-color: #f5f6fa;
+}
+
+.bg-feline {
+    background-color: var(--feline) !important;
+}
+
+.text-feline {
+    color: var(--feline);
+}
+
+.btn-feline {
+    background-color: var(--feline-accent);
+    border-color: var(--feline-accent);
+    color: #fff;
+}
+
+.btn-feline:hover {
+    background-color: #2fb35f;
+    border-color: #2fb35f;
+    color: #fff;
+}
+
+.cat-card .card-img-top {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.cat-card:hover {
+    transform: translateY(-3px);
+    transition: transform .15s;
+}

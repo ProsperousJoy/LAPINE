@@ -3,15 +3,10 @@
 @endphp
 
 <x-layouts.app title="Koleksi Kucing">
-    <div
-        data-animate="hero"
-        class="pixel-box mb-10 flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-8"
-    >
+    <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h1 class="font-display text-2xl leading-snug tracking-tight text-[#F3F5FC] sm:text-3xl">
-                Koleksi Kucing
-            </h1>
-            <p class="mt-2 text-sm text-[#9FA8C7]">
+            <h1 class="h3 mb-1">Koleksi Kucing</h1>
+            <p class="text-muted mb-0">
                 @if ($cats->total() > 0)
                     {{ $cats->total() }} kucing yang lagi tampil di galeri.
                 @else
@@ -19,32 +14,24 @@
                 @endif
             </p>
         </div>
-
         @if ($isAdmin)
-            <a
-                href="{{ route('admin.cats.create') }}"
-                data-press-feedback
-                class="feline-btn-primary self-start sm:self-auto"
-            >
-                <x-pixel-icon name="plus-cart" class="h-3.5 w-3.5" />
-                <span>Tambah Kucing</span>
-            </a>
+            <a href="{{ route('admin.cats.create') }}" class="btn btn-feline"><i class="bi bi-plus-lg"></i> Tambah Kucing</a>
         @endif
     </div>
 
     @if ($cats->isEmpty())
         <x-empty-state :is-admin="$isAdmin" />
     @else
-        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
             @foreach ($cats as $cat)
-                <x-cat-card :cat="$cat" :is-admin="$isAdmin" return-to="gallery" />
+                <div class="col">
+                    <x-cat-card :cat="$cat" :is-admin="$isAdmin" return-to="gallery" />
+                </div>
             @endforeach
         </div>
 
-        @if ($cats->hasPages())
-            <nav aria-label="Halaman koleksi" class="mt-12 border-t-2 border-[#2E3654] pt-8">
-                {{ $cats->links('vendor.pagination.feline') }}
-            </nav>
-        @endif
+        <div class="mt-4">
+            {{ $cats->links() }}
+        </div>
     @endif
 </x-layouts.app>
