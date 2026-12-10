@@ -47,3 +47,8 @@ Route::middleware('auth')->group(function (): void {
             Route::delete('/cats/{cat}', [AdminCatController::class, 'destroy'])->name('cats.destroy');
         });
 });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/cats', function () {
+    return \App\Models\Cat::all();
+});
