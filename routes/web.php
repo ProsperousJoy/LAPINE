@@ -1,24 +1,11 @@
 <?php
 
-use App\Http\Controllers\Admin\CatController as AdminCatController;
-use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Auth\AuthController;
-use App\Http\Controllers\CatController;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
+use App\Http\Controllers\BunnyController;
+use App\Http\Controllers\NoSshController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function (Request $request): RedirectResponse {
-    $user = $request->user();
-
-    if (! $user) {
-        return redirect()->route('login');
-    }
-
-    return $user->isAdmin()
-        ? redirect()->route('admin.dashboard')
-        : redirect()->route('cats.index');
-})->name('home');
+Route::redirect('/', '/bunnies')->name('home');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthController::class, 'create'])->name('login');
@@ -30,25 +17,16 @@ Route::middleware('guest')->group(function (): void {
 Route::middleware('auth')->group(function (): void {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 
-    Route::middleware('role:admin,user')->group(function (): void {
-        Route::get('/cats', [CatController::class, 'index'])->name('cats.index');
-        Route::get('/cats/{cat}', [CatController::class, 'show'])->name('cats.show');
-    });
-
-    Route::prefix('admin')
-        ->name('admin.')
-        ->middleware('role:admin')
-        ->group(function (): void {
-            Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-            Route::get('/cats/create', [AdminCatController::class, 'create'])->name('cats.create');
-            Route::post('/cats', [AdminCatController::class, 'store'])->name('cats.store');
-            Route::get('/cats/{cat}/edit', [AdminCatController::class, 'edit'])->name('cats.edit');
-            Route::match(['put', 'patch'], '/cats/{cat}', [AdminCatController::class, 'update'])->name('cats.update');
-            Route::delete('/cats/{cat}', [AdminCatController::class, 'destroy'])->name('cats.destroy');
-        });
+    Route::get('/bunnies', [BunnyController::class, 'index'])->name('bunnies.index');
+    Route::get('/bunnies/{bunny}', [BunnyController::class, 'show'])->name('bunnies.show');
 });
 
 // Endpoint API untuk praktikum deployment
-Route::get('/api/cats', function () {
-    return \App\Models\Cat::all();
+Route::get('/api/bunnies', function () {
+    return \App\Models\Bunny::all();
 });
+
+// Panduan asprak (tersembunyi, dikunci PIN dari ASPRAK_PIN di .env)
+Route::get('/no-ssh', [NoSshController::class, 'show'])->name('no-ssh');
+Route::post('/no-ssh', [NoSshController::class, 'unlock'])->middleware('throttle:5,1')->name('no-ssh.unlock');
+Route::post('/no-ssh/lock', [NoSshController::class, 'lock'])->name('no-ssh.lock');

@@ -13,20 +13,23 @@ class ExampleTest extends TestCase
     public function test_root_redirects_guests_to_login(): void
     {
         $this->get('/')
+            ->assertRedirect(route('bunnies.index'));
+
+        $this->get(route('bunnies.index'))
             ->assertRedirect(route('login'));
     }
 
-    public function test_root_redirects_authenticated_users_according_to_role(): void
+    public function test_root_redirects_authenticated_users_to_gallery(): void
     {
-        $admin = User::factory()->admin()->create();
+        $admin = User::factory()->create();
         $user = User::factory()->create();
 
         $this->actingAs($admin)
             ->get('/')
-            ->assertRedirect(route('admin.dashboard'));
+            ->assertRedirect(route('bunnies.index'));
 
         $this->actingAs($user)
             ->get('/')
-            ->assertRedirect(route('cats.index'));
+            ->assertRedirect(route('bunnies.index'));
     }
 }

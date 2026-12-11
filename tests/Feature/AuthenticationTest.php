@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\Cat;
+use App\Models\Bunny;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -11,26 +11,20 @@ class AuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_guest_opening_admin_dashboard_is_redirected_to_login(): void
+    public function test_guest_opening_gallery_or_detail_is_redirected_to_login(): void
     {
-        $this->get(route('admin.dashboard'))
+        $bunny = Bunny::factory()->create();
+
+        $this->get(route('bunnies.index'))
+            ->assertRedirect(route('login'));
+
+        $this->get(route('bunnies.show', $bunny))
             ->assertRedirect(route('login'));
     }
 
-    public function test_guest_opening_cats_collection_or_detail_is_redirected_to_login(): void
+    public function test_valid_admin_logs_in_and_redirects_to_gallery(): void
     {
-        $cat = Cat::factory()->create();
-
-        $this->get(route('cats.index'))
-            ->assertRedirect(route('login'));
-
-        $this->get(route('cats.show', $cat))
-            ->assertRedirect(route('login'));
-    }
-
-    public function test_valid_admin_logs_in_and_redirects_to_admin_dashboard(): void
-    {
-        $admin = User::factory()->admin()->create([
+        $admin = User::factory()->create([
             'password' => 'secret-password',
         ]);
 
@@ -39,11 +33,11 @@ class AuthenticationTest extends TestCase
             'password' => 'secret-password',
         ]);
 
-        $response->assertRedirect(route('admin.dashboard'));
+        $response->assertRedirect(route('bunnies.index'));
         $this->assertAuthenticatedAs($admin);
     }
 
-    public function test_valid_regular_user_logs_in_and_redirects_to_cat_collection(): void
+    public function test_valid_regular_user_logs_in_and_redirects_to_gallery(): void
     {
         $user = User::factory()->create([
             'password' => 'secret-password',
@@ -54,7 +48,7 @@ class AuthenticationTest extends TestCase
             'password' => 'secret-password',
         ]);
 
-        $response->assertRedirect(route('cats.index'));
+        $response->assertRedirect(route('bunnies.index'));
         $this->assertAuthenticatedAs($user);
     }
 
@@ -77,16 +71,16 @@ class AuthenticationTest extends TestCase
 
     public function test_authenticated_users_are_redirected_away_from_login_page(): void
     {
-        $admin = User::factory()->admin()->create();
+        $admin = User::factory()->create();
         $user = User::factory()->create();
 
         $this->actingAs($admin)
             ->get(route('login'))
-            ->assertRedirect(route('admin.dashboard'));
+            ->assertRedirect(route('bunnies.index'));
 
         $this->actingAs($user)
             ->get(route('login'))
-            ->assertRedirect(route('cats.index'));
+            ->assertRedirect(route('bunnies.index'));
     }
 
     public function test_logout_invalidates_session_and_regenerates_csrf_token(): void
@@ -104,7 +98,7 @@ class AuthenticationTest extends TestCase
         $this->assertNull(session('custom_key'));
         $this->assertNotSame($previousToken, csrf_token());
 
-        $this->get(route('cats.index'))
+        $this->get(route('bunnies.index'))
             ->assertRedirect(route('login'));
     }
 

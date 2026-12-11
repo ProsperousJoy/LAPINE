@@ -2,14 +2,14 @@
 
 namespace Database\Factories;
 
-use App\Models\Cat;
+use App\Models\Bunny;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<Cat>
+ * @extends Factory<Bunny>
  */
-class CatFactory extends Factory
+class BunnyFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -21,19 +21,18 @@ class CatFactory extends Factory
         return [
             'name' => fake()->firstName(),
             'breed' => fake()->randomElement([
-                'Tabby Oren',
-                'Russian Blue',
-                'Scottish Fold',
-                'Bombay',
-                'Belang Tiga (Calico)',
-                'Ragdoll',
-                'British Shorthair',
+                'Holland Lop',
+                'Netherland Dwarf',
+                'Rex',
+                'Lionhead',
+                'Anggora',
+                'Dutch',
             ]),
             'age' => fake()->randomElement(['8 bulan', '1 tahun', '2 tahun', '3 tahun', '4 tahun']),
-            'gender' => fake()->randomElement(Cat::GENDERS),
+            'gender' => fake()->randomElement(Bunny::GENDERS),
             'description' => fake()->paragraph(2),
-            'image_path' => 'cats/'.fake()->uuid().'.webp',
-            'created_by' => User::factory()->admin(),
+            'image_path' => 'bunnies/'.fake()->uuid().'.jpg',
+            'created_by' => User::factory(),
         ];
     }
 }

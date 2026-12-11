@@ -12,36 +12,18 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's development accounts and sample collection.
+     * Seed the login account and the sample bunnies (no factory/fake(), so it works after --no-dev).
      */
     public function run(): void
     {
-        $adminEmail = env('SEED_ADMIN_EMAIL') ?: 'admin@feline.test';
-        $adminPassword = env('SEED_ADMIN_PASSWORD') ?: 'password';
-        $adminName = env('SEED_ADMIN_NAME') ?: 'Kurator FELINE';
-
-        $userEmail = env('SEED_USER_EMAIL') ?: 'user@feline.test';
-        $userPassword = env('SEED_USER_PASSWORD') ?: 'password';
-        $userName = env('SEED_USER_NAME') ?: 'Pengunjung Galeri';
-
-        $admin = User::query()->firstOrNew(['email' => $adminEmail]);
+        $admin = User::query()->firstOrNew(['email' => env('SEED_ADMIN_EMAIL') ?: 'admin@lapine.test']);
         $admin->fill([
-            'name' => $adminName,
-            'password' => Hash::make($adminPassword),
+            'name' => env('SEED_ADMIN_NAME') ?: 'Kurator LAPINE',
+            'password' => Hash::make(env('SEED_ADMIN_PASSWORD') ?: 'password'),
         ]);
-        $admin->role = User::ROLE_ADMIN;
         $admin->email_verified_at ??= now();
         $admin->save();
 
-        $visitor = User::query()->firstOrNew(['email' => $userEmail]);
-        $visitor->fill([
-            'name' => $userName,
-            'password' => Hash::make($userPassword),
-        ]);
-        $visitor->role = User::ROLE_USER;
-        $visitor->email_verified_at ??= now();
-        $visitor->save();
-
-        $this->call(CatSeeder::class);
+        $this->call(BunnySeeder::class);
     }
 }

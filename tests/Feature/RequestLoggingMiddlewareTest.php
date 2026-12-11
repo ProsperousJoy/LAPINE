@@ -23,7 +23,7 @@ class RequestLoggingMiddlewareTest extends TestCase
         $this->post(route('login.store'), [
             'email' => $user->email,
             'password' => 'top-secret-pass',
-        ])->assertRedirect(route('cats.index'));
+        ])->assertRedirect(route('bunnies.index'));
 
         Log::shouldHaveReceived('info')
             ->once()

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('cats', function (Blueprint $table) {
+        Schema::create('bunnies', function (Blueprint $table) {
             $table->id();
             $table->string('name', 100);
             $table->string('breed', 100);
@@ -19,10 +19,9 @@ return new class extends Migration
             $table->string('gender', 20);
             $table->text('description');
             $table->string('image_path', 255);
+            $table->string('credit', 255)->nullable();
             $table->foreignId('created_by')->constrained('users')->cascadeOnDelete();
             $table->timestamps();
-
-            $table->index('created_at');
         });
     }
 
@@ -31,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('cats');
+        Schema::dropIfExists('bunnies');
     }
 };

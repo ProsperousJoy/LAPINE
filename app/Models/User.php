@@ -17,10 +17,6 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    public const ROLE_ADMIN = 'admin';
-
-    public const ROLE_USER = 'user';
-
     /**
      * Get the attributes that should be cast.
      *
@@ -35,28 +31,12 @@ class User extends Authenticatable
     }
 
     /**
-     * Determine whether the user holds the administrator role.
-     */
-    public function isAdmin(): bool
-    {
-        return $this->role === self::ROLE_ADMIN;
-    }
-
-    /**
-     * Determine whether the user holds the given role.
-     */
-    public function hasRole(string $role): bool
-    {
-        return $this->role === $role;
-    }
-
-    /**
-     * Get the cats curated by this user.
+     * Get the bunnies curated by this user.
      *
-     * @return HasMany<Cat, $this>
+     * @return HasMany<Bunny, $this>
      */
-    public function cats(): HasMany
+    public function bunnies(): HasMany
     {
-        return $this->hasMany(Cat::class, 'created_by');
+        return $this->hasMany(Bunny::class, 'created_by');
     }
 }

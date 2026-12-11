@@ -21,7 +21,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Authenticate an incoming user and redirect according to their role.
+     * Authenticate an incoming user and redirect to the gallery.
      *
      * @throws ValidationException
      */
@@ -35,13 +35,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        $user = $request->user();
-
-        if ($user?->isAdmin()) {
-            return redirect()->route('admin.dashboard');
-        }
-
-        return redirect()->route('cats.index');
+        return redirect()->intended(route('bunnies.index'));
     }
 
     /**

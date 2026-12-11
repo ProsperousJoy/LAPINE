@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Middleware\EnsureUserRole;
 use App\Http\Middleware\LogRequestMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -15,7 +14,6 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'role' => EnsureUserRole::class,
             'log.request' => LogRequestMiddleware::class,
         ]);
 
@@ -25,13 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->redirectGuestsTo(fn (Request $request): string => route('login'));
 
-        $middleware->redirectUsersTo(function (Request $request): string {
-            if ($request->user()?->isAdmin()) {
-                return route('admin.dashboard');
-            }
-
-            return route('cats.index');
-        });
+        $middleware->redirectUsersTo(fn (Request $request): string => route('bunnies.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
