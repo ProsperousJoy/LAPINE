@@ -1,62 +1,57 @@
-# FELINE — Galeri Kucing Retro
+# LAPINE — Galeri Kelinci Retro
 
-Website galeri koleksi kucing sederhana bertema retro 8-bit.
+Galeri kelinci sederhana bergaya pixel dengan efek CRT. Dipakai sebagai repo contoh Modul 5 WAD (deploy Laravel ke Azure VM).
 
----
+Fork dari [FrdMnhdl/FELINE](https://github.com/FrdMnhdl/FELINE). Pixel art kelinci (`public/images/pixel`) buatan sendiri. Efek CRT diadaptasi dari CodePen "But Wait!" karya Gymnase.
 
-## Panduan Instalasi
+Foto kelinci (`database/seeders/images`) dari Wikimedia Commons, diperkecil ke lebar 800px:
 
-Ikuti langkah-langkah berikut untuk menjalankan website di komputer kamu:
+| File | Pembuat | Lisensi |
+| :--- | :--- | :--- |
+| `arang.jpg` | SloMo2639 ([sumber](https://commons.wikimedia.org/wiki/File:Netherland_Dwarf_Bunny-Strider.JPG)) | Public Domain |
+| `kopi.jpg` | Orlandkurtenbach ([sumber](https://commons.wikimedia.org/wiki/File:Holland_lop_bunny.JPG)) | Public Domain |
+| `abu.jpg` | DestinationFearFan ([sumber](https://commons.wikimedia.org/wiki/File:Rex_rabbit_(lilac).jpg)) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `jahe.jpg` | HutchRock ([sumber](https://commons.wikimedia.org/wiki/File:Rabbit_-_Lionhead_breed.jpg)) | CC0 |
+| `awan.jpg` | Sahrazad ([sumber](https://commons.wikimedia.org/wiki/File:Dutch_rabbit.jpg)) | Public Domain |
+| `panda.jpg` | Avro52 ([sumber](https://commons.wikimedia.org/wiki/File:Angora_rabbit.jpg)) | Public Domain |
 
-1. **Clone repositori**
-   ```bash
-   git clone https://github.com/FrdMnhdl/FELINE.git
-   cd FELINE
-   ```
+## Menjalankan di laptop
 
-2. **Install kebutuhan sistem**
-   ```bash
-   composer install
-   ```
+Butuh PHP 8.4 dan MySQL 8.
 
-3. **Salin file konfigurasi**
-   - Di Windows (PowerShell/CMD):
-     ```bash
-     copy .env.example .env
-     ```
-   - Di Linux/macOS:
-     ```bash
-     cp .env.example .env
-     ```
+```bash
+git clone https://github.com/ProsperousJoy/LAPINE.git
+cd LAPINE
+composer install
+cp .env.example .env        # Windows: copy .env.example .env
+php artisan key:generate
+```
 
-4. **Buat kunci aplikasi**
-   ```bash
-   php artisan key:generate
-   ```
+Ubah bagian DB di `.env` ke MySQL (`DB_CONNECTION=mysql`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`), lalu:
 
-5. **Siapkan database dan data awal (seeder)**
-   ```bash
-   php artisan migrate:fresh --seed
-   ```
+```bash
+php artisan migrate:fresh --seed
+php artisan storage:link
+php artisan serve
+```
 
-6. **Hubungkan folder penyimpanan foto**
-   ```bash
-   php artisan storage:link
-   ```
+Buka `http://localhost:8000`.
 
-7. **Nyalakan website**
-   ```bash
-   php artisan serve
-   ```
-   Buka browser dan akses alamat: **`http://localhost:8000`**
+Seeder tidak memakai `factory()`/`fake()`, jadi juga jalan setelah `composer install --no-dev`.
 
----
+## Akun login
 
-## Akun Pengujian
+| Akun | Email | Password |
+| :--- | :--- | :--- |
+| Kurator | `admin@lapine.test` | `password` |
 
-Gunakan akun berikut untuk mencoba fitur di halaman login:
+Bisa diganti lewat `SEED_ADMIN_EMAIL` dan `SEED_ADMIN_PASSWORD` di `.env` sebelum `db:seed`.
 
-| Akun | Email | Password | Keterangan |
-| :--- | :--- | :--- | :--- |
-| **Admin (Kurator)** | `admin@feline.test` | `feline-admin` | Bisa menambah, mengedit, dan menghapus foto kucing |
-| **User (Pengunjung)** | `user@feline.test` | `feline-user` | Hanya bisa melihat galeri dan membuka detail kucing |
+## Halaman
+
+| Alamat | Isi |
+| :--- | :--- |
+| `/login` | Login |
+| `/bunnies` | Galeri kelinci (harus login) |
+| `/bunnies/{id}` | Detail kelinci |
+| `/api/bunnies` | JSON semua kelinci (publik) |
