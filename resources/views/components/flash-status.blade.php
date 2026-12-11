@@ -1,6 +1,3 @@
 @if (session('status'))
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        {{ session('status') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup notifikasi"></button>
-    </div>
+    <div class="alert ok" role="status">{{ session('status') }}</div>
 @endif
