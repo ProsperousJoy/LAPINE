@@ -6,6 +6,25 @@ use Tests\TestCase;
 
 class NoSshTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // the real guide is not in git; use a stand-in folder
+        $dir = sys_get_temp_dir().'/lapine-no-ssh-test';
+        @mkdir($dir);
+        file_put_contents($dir.'/guide.blade.php', '<p>update-alternatives</p>');
+        config(['asprak.guide_path' => $dir]);
+    }
+
+    public function test_page_is_404_when_guide_folder_is_missing(): void
+    {
+        config(['asprak.pin' => '4321', 'asprak.guide_path' => '/nonexistent']);
+
+        $this->get('/no-ssh')->assertNotFound();
+        $this->post('/no-ssh', ['pin' => '4321'])->assertNotFound();
+    }
+
     public function test_page_is_404_when_no_pin_is_configured(): void
     {
         config(['asprak.pin' => '']);

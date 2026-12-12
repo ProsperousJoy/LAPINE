@@ -4,11 +4,12 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\View as ViewFactory;
 use Illuminate\View\View;
 
 /**
  * Hidden asprak guide: PIN screen, then a page that fills the T2–T7 commands in the browser.
- * Student data never reaches the server; only the PIN is posted.
+ * Student data never reaches the server; only the PIN is posted. The guide views are not in git (see config/asprak.php).
  */
 class NoSshController extends Controller
 {
@@ -18,7 +19,7 @@ class NoSshController extends Controller
 
         $unlocked = $request->session()->get('asprak_until', 0) > now()->timestamp;
 
-        return view($unlocked ? 'no-ssh.guide' : 'no-ssh.pin');
+        return view($unlocked ? 'no-ssh::guide' : 'no-ssh.pin');
     }
 
     public function unlock(Request $request): RedirectResponse
@@ -46,6 +47,8 @@ class NoSshController extends Controller
 
     private function ensureEnabled(): void
     {
-        abort_if(config('asprak.pin') === '', 404);
+        abort_if(config('asprak.pin') === '' || ! is_file(config('asprak.guide_path').'/guide.blade.php'), 404);
+
+        ViewFactory::addNamespace('no-ssh', config('asprak.guide_path'));
     }
 }
