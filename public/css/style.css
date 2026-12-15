@@ -236,11 +236,13 @@ footer .pixel-row { border-bottom: 2px dashed var(--edge); margin-bottom: .8rem;
 
 .cmd.file { background: #fff; color: var(--ink); }
 .cmd .where { color: #ff9cc5; user-select: none; }
-.fix { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.fix { width: 100%; border-collapse: collapse; font-size: .85rem; table-layout: fixed; }
+.fix th:nth-child(1) { width: 27%; } .fix th:nth-child(2) { width: 21%; }
+.fix td { overflow-wrap: anywhere; }
 .fix th, .fix td { text-align: left; vertical-align: top; padding: .5rem; border: 2px solid var(--deep); background: #fff; }
 .fix th { font: .7rem var(--font-pixel); text-transform: uppercase; background: var(--bar); }
 .fix td:first-child { color: var(--coral); }
-.fix .cmd { margin: .4rem 0 0; }
+.fix .cmd { margin: .4rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }  /* long lines wrap inside the cell instead of widening the table */
 .guide { max-width: 1000px; margin: 0 auto; }
 .guide-form .wide { grid-column: span 2; }
 .slide-nav { display: flex; align-items: center; gap: .6rem; }
