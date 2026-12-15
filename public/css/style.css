@@ -242,7 +242,7 @@ footer .pixel-row { border-bottom: 2px dashed var(--edge); margin-bottom: .8rem;
 .fix th, .fix td { text-align: left; vertical-align: top; padding: .5rem; border: 2px solid var(--deep); background: #fff; }
 .fix th { font: .7rem var(--font-pixel); text-transform: uppercase; background: var(--bar); }
 .fix td:first-child { color: var(--coral); }
-.fix .cmd { margin: .4rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }  /* long lines wrap inside the cell instead of widening the table */
+.fix .cmd { margin: .4rem 0 0; max-width: 100%; }  /* fixed table layout keeps the cell width; long lines scroll like the other terminals */
 .guide { max-width: 1000px; margin: 0 auto; }
 .guide-form .wide { grid-column: span 2; }
 .slide-nav { display: flex; align-items: center; gap: .6rem; }
